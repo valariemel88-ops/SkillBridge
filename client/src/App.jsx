@@ -1,12 +1,15 @@
 import { useCallback, useEffect, useState } from 'react';
 import './App.css';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+const API = (import.meta.env.VITE_API_URL || 'http://localhost:3000')
+  .replace(/\/+$/, '');
 
 async function api(path, options = {}) {
   const token = localStorage.getItem('skillbridge_token');
 
-  const response = await fetch(`${API}${path}`, {
+  const endpoint = `${API}/${path.replace(/^\/+/, '')}`;
+
+const response = await fetch(endpoint, {
     ...options,
     headers: {
       'Content-Type': 'application/json',

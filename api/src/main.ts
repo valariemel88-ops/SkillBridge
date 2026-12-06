@@ -16,12 +16,18 @@ async function bootstrap() {
     }),
   );
 
+  const allowedOrigins = [
+    'http://localhost:5173',
+    'http://localhost:5174',
+    'http://localhost:5175',
+    ...(process.env.CLIENT_URL || '')
+      .split(',')
+      .map((url) => url.trim())
+      .filter(Boolean),
+  ];
+
   app.enableCors({
-    origin: [
-      'http://localhost:5173',
-      'http://localhost:5174',
-      'http://localhost:5175',
-    ],
+    origin: allowedOrigins,
     credentials: true,
   });
 
