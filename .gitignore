@@ -1,0 +1,17 @@
+node_modules/
+dist/
+build/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+api/generated/
+client/dist/
+
+# Local AI tooling and generated TypeScript files
+.agents/
+.claude/
+.windsurf/
+*.tsbuildinfo
