@@ -242,3 +242,22 @@ The platform promotes lifelong learning, skills development and access to mentor
 ## Author
 
 Developed as an individual full-stack capstone project.
+## Application Screenshots
+
+### Homepage
+![SkillBridge Homepage](screenshots/homepage.jpg)
+
+### Learner Dashboard
+![Learner Dashboard](screenshots/learner-dashboard.jpg)
+
+### Mentor Discovery
+![Mentor Discovery](screenshots/mentor-discovery.jpg)
+
+### Mentor Dashboard and Session
+![Mentorship Session](screenshots/mentorship-session.jpg)
+
+### Administrator Dashboard
+![Admin Dashboard](screenshots/admin-dashboard.jpg)
+
+### Reviews
+![Mentor Reviews](screenshots/reviews.jpg)
