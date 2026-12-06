@@ -4,7 +4,13 @@
 
 SkillBridge is a full-stack mentorship platform designed to connect learners with experienced mentors who can guide them in developing practical skills and achieving their learning goals.
 
-The platform supports the United Nations Sustainable Development Goal 4 (Quality Education) by making mentorship and skills development more accessible.
+The platform supports **United Nations Sustainable Development Goal 4 (Quality Education)** by making mentorship and skills development more accessible.
+
+## Live Application
+
+- **Frontend:** https://skill-bridge-ten-wheat.vercel.app/
+- **Backend API:** https://skillbridge-api-7dmp.onrender.com
+- **GitHub Repository:** https://github.com/valariemel88-ops/SkillBridge
 
 ## Project Objectives
 
@@ -76,11 +82,15 @@ The platform supports the United Nations Sustainable Development Goal 4 (Quality
 - Vitest
 - NestJS testing utilities
 
+**Deployment**
+- Vercel – Frontend hosting
+- Render – Backend hosting
+- Neon – PostgreSQL database hosting
+
 ## Project Structure
 
 ```text
 SkillBridge/
-│
 ├── api/
 │   ├── prisma/
 │   ├── src/
@@ -94,11 +104,9 @@ SkillBridge/
 │   │   ├── sessions/
 │   │   └── skills/
 │   └── package.json
-│
 ├── client/
 │   ├── src/
 │   └── package.json
-│
 ├── README.md
 ├── DEPLOYMENT.md
 └── CONTRIBUTIONS.md
@@ -117,7 +125,7 @@ Install:
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/valariemel88-ops/SkillBridge.git
 cd SkillBridge
 ```
 
@@ -128,10 +136,11 @@ cd api
 npm install
 ```
 
-Create an `.env` file inside `api/`:
+Create an `.env` file inside `api/` and configure:
 
 ```env
 DATABASE_URL="YOUR_POSTGRESQL_CONNECTION_STRING"
+DIRECT_URL="YOUR_DIRECT_DATABASE_CONNECTION_STRING"
 JWT_SECRET="YOUR_SECURE_SECRET"
 PORT=3000
 ```
@@ -167,7 +176,7 @@ cd client
 npm install
 ```
 
-Create `.env.local`:
+Create `.env.local` inside `client/`:
 
 ```env
 VITE_API_URL=http://localhost:3000
@@ -183,20 +192,20 @@ Open the local URL displayed by Vite.
 
 ## Testing
 
-From the `api` directory:
+From the `api` directory, run:
 
 ```bash
 npm run build
 npx vitest run
 ```
 
-The current test suite includes application, authentication and mentorship session service tests.
+The test suite includes application, authentication and mentorship session service tests.
 
 ## Database Administration
 
-An administrator account is created using the backend seed script.
+An administrator account can be created using the backend seed script.
 
-Configure the following environment variables before running the seed:
+Configure the required environment variables before running the seed:
 
 ```env
 ADMIN_NAME="SkillBridge Administrator"
@@ -214,13 +223,19 @@ Never commit passwords, database credentials, JWT secrets or environment files.
 
 ## Deployment
 
+SkillBridge is deployed using:
+
+- **Vercel:** Frontend hosting.
+- **Render:** Backend API hosting.
+- **Neon:** PostgreSQL database hosting.
+
 See [DEPLOYMENT.md](DEPLOYMENT.md) for deployment instructions.
 
 ## Project Alignment
 
 SkillBridge supports:
 
-**UN Sustainable Development Goal 4: Quality Education**
+**United Nations Sustainable Development Goal 4: Quality Education**
 
 The platform promotes lifelong learning, skills development and access to mentorship opportunities.
 
