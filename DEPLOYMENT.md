@@ -1,167 +1,168 @@
 # SkillBridge Deployment Guide
 
-This document outlines the deployment process for the SkillBridge frontend and backend.
+This document describes the production deployment of SkillBridge.
 
 ## Application Architecture
 
 - Frontend: React and Vite.
-- Backend: NestJS.
+- Backend: NestJS and TypeScript.
 - Database: PostgreSQL hosted on Neon.
 - ORM: Prisma.
+- Frontend hosting: Vercel.
+- Backend hosting: Render.
 
-The frontend communicates with the backend through the configured API URL.
+## Production Deployment Links
 
-## Deployment Preparation
-
-Before deployment:
-
-1. Confirm that the backend builds successfully.
-2. Confirm that the frontend builds successfully.
-3. Run the backend test suite.
-4. Confirm that database migrations are available.
-5. Configure production environment variables.
-6. Ensure secrets are not committed to GitHub.
+- **Frontend:** https://skill-bridge-ten-wheat.vercel.app/
+- **Backend API:** https://skillbridge-api-7dmp.onrender.com
+- **Database:** Neon PostgreSQL.
+- **GitHub:** https://github.com/valariemel88-ops/SkillBridge
 
 ## 1. Database Deployment
 
-SkillBridge uses PostgreSQL.
+SkillBridge uses PostgreSQL hosted on Neon.
 
-A hosted PostgreSQL database can be configured through Neon.
+The production database connection is configured through environment variables:
 
-Obtain the production database connection string and configure:
+- `DATABASE_URL` – pooled database connection.
+- `DIRECT_URL` – direct database connection.
 
-```env
-DATABASE_URL="YOUR_PRODUCTION_DATABASE_URL"
-```
-
-Apply migrations from the API project:
-
-```bash
-npx prisma migrate deploy --config prisma7.config.ts
-```
-
-Generate the Prisma client:
+Prisma client generation:
 
 ```bash
 npx prisma generate --config prisma7.config.ts
 ```
 
+Database migrations:
+
+```bash
+npx prisma migrate deploy --config prisma7.config.ts
+```
+
 ## 2. Backend Deployment
 
-The backend is located in the `api` directory.
-
-A Node.js hosting provider such as Render can be used.
-
-### Build Command
-
-```bash
-npm install && npx prisma generate --config prisma7.config.ts && npm run build
-```
-
-### Start Command
-
-```bash
-npm run start:prod
-```
-
-### Environment Variables
-
-Configure the following variables in the hosting provider:
-
-```env
-DATABASE_URL=YOUR_PRODUCTION_DATABASE_URL
-JWT_SECRET=YOUR_SECURE_PRODUCTION_SECRET
-PORT=3000
-```
-
-The database connection and JWT secret must remain private.
-
-After deployment, verify that the API responds successfully.
-
-## 3. Frontend Deployment
-
-The frontend is located in the `client` directory.
-
-A hosting provider such as Vercel can be used.
+The backend is located in the `api` directory and is hosted on Render.
 
 ### Build Settings
 
-- Framework: Vite
-- Root directory: `client`
-- Build command: `npm run build`
-- Output directory: `dist`
+Root directory:
+
+```text
+api
+```
+
+Build command:
+
+```bash
+npm ci --include=dev && npx prisma generate --config prisma7.config.ts && npm run build
+```
+
+Start command:
+
+```bash
+node dist/src/main.js
+```
+
+### Production Environment Variables
+
+The following variables are configured securely in Render:
+
+- `DATABASE_URL`
+- `DIRECT_URL`
+- `JWT_SECRET`
+- `NODE_ENV=production`
+- `CLIENT_URL`
+
+The JWT secret and database credentials are private and must never be committed to GitHub.
+
+## 3. Frontend Deployment
+
+The frontend is located in the `client` directory and is hosted on Vercel.
+
+### Build Settings
+
+- Framework: Vite.
+- Root directory: `client`.
+- Build command: `npm run build`.
+- Output directory: `dist`.
 
 ### Environment Variable
 
-Configure:
-
 ```env
-VITE_API_URL=YOUR_DEPLOYED_BACKEND_URL
+VITE_API_URL=https://skillbridge-api-7dmp.onrender.com
 ```
 
-Deploy the frontend and confirm that it can communicate with the backend.
+The frontend communicates with the deployed backend through this URL.
 
 ## 4. CORS Configuration
 
-The backend must allow requests from the deployed frontend domain.
+The backend uses environment-based CORS configuration to allow requests from the deployed frontend.
 
-Update the NestJS CORS configuration to include the production frontend URL.
+The production frontend domain is configured through `CLIENT_URL`.
 
-Do not rely on development localhost origins in production.
+Local development origins are also supported during development.
 
 ## 5. Administrator Account
 
-Create the administrator account using the seed script.
+The administrator account is created using the backend seed script.
 
-Set the required administrator environment variables securely, then run:
+Required environment variables:
+
+```env
+ADMIN_NAME="SkillBridge Administrator"
+ADMIN_EMAIL="admin@skillbridge.com"
+ADMIN_PASSWORD="YOUR_STRONG_PASSWORD"
+```
+
+Run the seed script when required:
 
 ```bash
 npx tsx prisma/seed.ts
 ```
 
-Do not expose administrator credentials in the repository or documentation.
+Administrator credentials must remain private.
 
 ## 6. Post-Deployment Testing
 
-After deployment, verify:
+The deployed application was tested for the following functionality:
 
 - Frontend loads successfully.
-- Backend API responds successfully.
-- User registration works.
-- User login works.
-- Learners can discover mentors.
-- Learners can send mentorship requests.
-- Mentors can accept or decline requests.
-- Mentors can schedule sessions.
-- Learners can view their sessions.
-- Completed sessions can receive reviews.
-- Administrators can access the admin dashboard.
-- Unauthorized users cannot access restricted admin functionality.
+- Backend communicates with the frontend.
+- Learner registration and login.
+- Mentor registration and login.
+- Administrator dashboard access.
+- Mentor discovery.
+- Mentorship request submission.
+- Mentor request acceptance.
+- Session scheduling.
+- Session completion time validation.
+- Review submission.
+- Role-based access restrictions.
 
 ## 7. Common Deployment Issues
 
 ### Database connection errors
-Check the production database connection string and database availability.
+Verify the production database connection variables and Neon availability.
 
 ### Prisma client errors
-Run Prisma client generation during the backend build process.
+Ensure Prisma client generation runs during the backend build.
 
 ### Frontend cannot communicate with backend
-Verify `VITE_API_URL` and the backend CORS configuration.
+Check `VITE_API_URL` and the backend CORS configuration.
 
 ### Authentication errors
 Verify that `JWT_SECRET` is configured correctly.
 
 ### Application fails to start
-Check the hosting provider's build and runtime logs.
+Check Render build and runtime logs, including the configured start command.
 
-## Deployment Status
+## Deployment Summary
 
-Complete this section after deployment:
+| Component | Provider | Status |
+|---|---|---|
+| Frontend | Vercel | Deployed |
+| Backend API | Render | Deployed |
+| Database | Neon PostgreSQL | Configured |
+| Source code | GitHub | Published |
 
-- Frontend URL: TO BE ADDED
-- Backend URL: TO BE ADDED
-- Database: Neon PostgreSQL
-- Deployment provider: TO BE CONFIRMED
-
-Only mark deployment as complete after verifying the live application.
+SkillBridge is deployed and its main learner, mentor and administrator workflows have been tested successfully.
